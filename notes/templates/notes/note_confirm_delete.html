@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Note{% endblock %}
+
+{% block content %}
+
+<div class="delete-page">
+
+    <h1 class="delete-page__title">Delete Note</h1>
+
+    <div class="delete-page__card"
+         style="background-color: {{ note.colour }};">
+        <h2>{{ note.title }}</h2>
+        <p>{{ note.content|truncatewords:30 }}</p>
+    </div>
+
+    <p class="delete-page__warning">
+        Are you sure you want to permanently delete
+        <strong>"{{ note.title }}"</strong>?
+        This action cannot be undone.
+    </p>
+
+    <form method="post" class="delete-form">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-delete">
+            Yes, Delete Note
+        </button>
+        <a href="{% url 'note-list' %}" class="btn btn-back">
+            Cancel
+        </a>
+    </form>
+
+</div>
+
+{% endblock %}

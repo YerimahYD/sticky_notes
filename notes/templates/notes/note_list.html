@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}My Sticky Notes{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>My Sticky Notes</h1>
+
+    <form method="get" action="" class="search-form">
+        <input
+            type="text"
+            name="q"
+            value="{{ query }}"
+            placeholder="Search notes..."
+            class="search-input"
+        >
+        <button type="submit" class="btn btn-search">Search</button>
+        {% if query %}
+            <a href="{% url 'note-list' %}" class="btn btn-clear">
+                Clear
+            </a>
+        {% endif %}
+    </form>
+</div>
+
+{% if query %}
+    <p class="search-info">
+        {{ notes|length }} result(s) for "<strong>{{ query }}</strong>"
+    </p>
+{% endif %}
+
+{% if notes %}
+    <div class="notes-grid">
+        {% for note in notes %}
+            <div class="note-card" style="background-color: {{ note.colour }};">
+                <div class="note-card__header">
+                    <h2 class="note-card__title">
+                        <a href="{% url 'note-detail' note.pk %}">
+                            {{ note.title }}
+                        </a>
+                    </h2>
+                    <span class="note-card__date">
+                        {{ note.updated_at|date:"d M Y" }}
+                    </span>
+                </div>
+
+                <p class="note-card__preview">
+                    {{ note.content|truncatewords:20 }}
+                </p>
+
+                <div class="note-card__actions">
+                    <a href="{% url 'note-detail' note.pk %}"
+                       class="btn btn-view">View</a>
+                    <a href="{% url 'note-update' note.pk %}"
+                       class="btn btn-edit">Edit</a>
+                    <a href="{% url 'note-delete' note.pk %}"
+                       class="btn btn-delete">Delete</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+{% else %}
+    <div class="empty-state">
+        <p>
+            {% if query %}
+                No notes match your search.
+            {% else %}
+                You have no notes yet.
+            {% endif %}
+        </p>
+        <a href="{% url 'note-create' %}" class="btn btn-primary">
+            Create your first note
+        </a>
+    </div>
+{% endif %}
+
+{% endblock %}

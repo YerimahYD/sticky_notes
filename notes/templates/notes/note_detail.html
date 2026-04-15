@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ note.title }}{% endblock %}
+
+{% block content %}
+
+<div class="note-detail" style="background-color: {{ note.colour }};">
+
+    <div class="note-detail__header">
+        <h1 class="note-detail__title">{{ note.title }}</h1>
+        <div class="note-detail__meta">
+            <span>Created: {{ note.created_at|date:"d M Y, H:i" }}</span>
+            <span>Updated: {{ note.updated_at|date:"d M Y, H:i" }}</span>
+        </div>
+    </div>
+
+    <div class="note-detail__content">
+        {{ note.content|linebreaks }}
+    </div>
+
+    <div class="note-detail__actions">
+        <a href="{% url 'note-update' note.pk %}"
+           class="btn btn-edit">Edit Note</a>
+        <a href="{% url 'note-delete' note.pk %}"
+           class="btn btn-delete">Delete Note</a>
+        <a href="{% url 'note-list' %}"
+           class="btn btn-back">Back to All Notes</a>
+    </div>
+
+</div>
+
+{% endblock %}

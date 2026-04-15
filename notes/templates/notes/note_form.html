@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+
+<div class="form-page">
+    <h1 class="form-page__title">{{ page_title }}</h1>
+
+    <form method="post" class="note-form">
+        {% csrf_token %}
+
+        {% if form.errors %}
+            <div class="form-errors">
+                <p><strong>Please correct the errors below:</strong></p>
+                {{ form.errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-group">
+            <label for="{{ form.title.id_for_label }}" class="form-label">
+                {{ form.title.label }}
+            </label>
+            {{ form.title }}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.content.id_for_label }}" class="form-label">
+                {{ form.content.label }}
+            </label>
+            {{ form.content }}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.colour.id_for_label }}" class="form-label">
+                {{ form.colour.label }}
+            </label>
+            {{ form.colour }}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Note</button>
+            <a href="{% url 'note-list' %}" class="btn btn-back">Cancel</a>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

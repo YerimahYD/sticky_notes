@@ -1,0 +1,410 @@
+/* ──────────────────────────────────────────────────
+   style.css  —  Sticky Notes Application
+   ────────────────────────────────────────────────── */
+
+/* ── Reset & base ────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f0f4f8;
+    color: #1a1a2e;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: #0b4f6c;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ── Header ──────────────────────────────────────── */
+.site-header {
+    background: linear-gradient(135deg, #0b4f6c, #21a1d0);
+    padding: 0 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+}
+
+.site-logo {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #ffffff !important;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.site-nav a {
+    color: #d0eaf5;
+    font-size: 0.95em;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.site-nav a:hover {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.btn-new {
+    background-color: #ffd166;
+    color: #0b4f6c !important;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9em !important;
+    transition: background-color 0.2s;
+}
+
+.btn-new:hover {
+    background-color: #ffffff !important;
+}
+
+/* ── Main content ────────────────────────────────── */
+.main-content {
+    flex: 1;
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    width: 100%;
+}
+
+/* ── Page header & search ────────────────────────── */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+    font-size: 1.8em;
+    color: #0b4f6c;
+}
+
+.search-form {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.search-input {
+    padding: 7px 14px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    font-size: 0.9em;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-input:focus {
+    border-color: #21a1d0;
+}
+
+.search-info {
+    color: #555;
+    margin-bottom: 1rem;
+    font-size: 0.9em;
+}
+
+/* ── Buttons ─────────────────────────────────────── */
+.btn {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.85em;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+    opacity: 0.88;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.btn-primary  { background: #0b4f6c; color: #fff; }
+.btn-search   { background: #21a1d0; color: #fff; }
+.btn-clear    { background: #e5e7eb; color: #333; }
+.btn-view     { background: #0b4f6c; color: #fff; }
+.btn-edit     { background: #f59e0b; color: #fff; }
+.btn-delete   { background: #ef4444; color: #fff; }
+.btn-back     { background: #6b7280; color: #fff; }
+
+/* ── Notes grid ──────────────────────────────────── */
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2rem;
+}
+
+/* ── Note card ───────────────────────────────────── */
+.note-card {
+    border-radius: 12px;
+    padding: 1.2rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.note-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.note-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.note-card__title {
+    font-size: 1.05em;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+.note-card__title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.note-card__title a:hover {
+    text-decoration: underline;
+}
+
+.note-card__date {
+    font-size: 0.75em;
+    color: #555;
+    white-space: nowrap;
+}
+
+.note-card__preview {
+    font-size: 0.9em;
+    color: #333;
+    flex: 1;
+}
+
+.note-card__actions {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+/* ── Empty state ─────────────────────────────────── */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #666;
+}
+
+.empty-state p {
+    margin-bottom: 1rem;
+    font-size: 1.1em;
+}
+
+/* ── Note detail ─────────────────────────────────── */
+.note-detail {
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    max-width: 740px;
+    margin: 0 auto;
+}
+
+.note-detail__title {
+    font-size: 2em;
+    margin-bottom: 0.5rem;
+    color: #1a1a2e;
+}
+
+.note-detail__meta {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.82em;
+    color: #555;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.note-detail__content {
+    font-size: 1em;
+    line-height: 1.8;
+    color: #222;
+    margin-bottom: 2rem;
+}
+
+.note-detail__actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+/* ── Form page ───────────────────────────────────── */
+.form-page {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.form-page__title {
+    font-size: 1.6em;
+    color: #0b4f6c;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #21a1d0;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: #333;
+    font-size: 0.95em;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 0.95em;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    background: #fafafa;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+    outline: none;
+    border-color: #21a1d0;
+    background: #ffffff;
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.form-errors {
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.9em;
+    color: #b91c1c;
+}
+
+/* ── Delete page ─────────────────────────────────── */
+.delete-page {
+    max-width: 540px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.delete-page__title {
+    font-size: 1.8em;
+    color: #ef4444;
+    margin-bottom: 1.2rem;
+}
+
+.delete-page__card {
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    text-align: left;
+}
+
+.delete-page__card h2 {
+    font-size: 1.1em;
+    margin-bottom: 0.4rem;
+}
+
+.delete-page__warning {
+    color: #555;
+    margin-bottom: 1.5rem;
+    font-size: 0.95em;
+}
+
+.delete-form {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+/* ── Messages ────────────────────────────────────── */
+.messages {
+    margin-bottom: 1rem;
+}
+
+.message {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    font-size: 0.9em;
+}
+
+.message--success { background: #d1fae5; color: #065f46; }
+.message--error   { background: #fee2e2; color: #b91c1c; }
+.message--warning { background: #fef3c7; color: #92400e; }
+
+/* ── Footer ──────────────────────────────────────── */
+.site-footer {
+    text-align: center;
+    padding: 1rem;
+    background: #e2e8f0;
+    color: #64748b;
+    font-size: 0.82em;
+    margin-top: auto;
+}

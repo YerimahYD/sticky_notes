@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sticky Notes{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'notes/css/style.css' %}">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="{% url 'note-list' %}" class="site-logo">
+                📝 Sticky Notes
+            </a>
+            <nav class="site-nav">
+                <a href="{% url 'note-list' %}">All Notes</a>
+                <a href="{% url 'note-create' %}" class="btn-new">
+                    + New Note
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message message--{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Sticky Notes App</p>
+    </footer>
+
+</body>
+</html>
